@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Travel Adventures | Home</title>
+    <title>Facilities | Cill Barra Community Sports Centre</title>
     <link rel="stylesheet" href="css.css">
 </head>
 <body>
@@ -31,13 +31,212 @@
 
 </header>
 
+<main class="facilities-page">
+    <section class="facilities-hero" aria-label="Facilities image banner">
+        <img id="facilityHeroImage" src="Images/orange.png" alt="Sports hall at Cill Barra Community Sports Centre">
+    </section>
 
+    <section class="facility-tabs" aria-label="Facility choices">
+        <button class="facility-tab facility-tab--smallest" type="button" data-facility="accessibility">Accessibility</button>
+        <button class="facility-tab facility-tab--small" type="button" data-facility="fitness">Fitness Gym</button>
+        <button class="facility-tab facility-tab--active" type="button" data-facility="sports">Sports Hall</button>
+        <button class="facility-tab facility-tab--small" type="button" data-facility="studio">Studio</button>
+        <button class="facility-tab facility-tab--smallest" type="button" data-facility="changing">Changing Rooms</button>
+    </section>
+
+    <section class="facility-details" aria-label="Selected facility information">
+        <article class="facility-info-card">
+            <h2>Equipment</h2>
+            <p class="facility-placeholder-text">Placeholder text for this sectionweewooo.</p>
+        </article>
+
+        <article class="facility-info-card">
+            <h2>Size</h2>
+            <p class="facility-placeholder-text">Placeholder text for this section.</p>
+        </article>
+
+        <article class="facility-info-card">
+            <h2>Book the Hall</h2>
+            <p class="facility-placeholder-text">Placeholder text for this section.</p>
+        </article>
+    </section>
+</main>
 
 <script src="components/Footer.js"></script>
 <script>
     document.getElementById('Footer-container').innerHTML = Footer;
 </script>
 
+<script>
+    const facilityData = {
+        accessibility: {
+            image: "Images/green.png",
+            alt: "Accessible spaces at Cill Barra Community Sports Centre",
+            cards: [
+                {
+                    title: "Access",
+                    text: "Our centre offers plenty of on-site parking alongside smooth wheelchair ramps for easy entry into the building. Inside, a lift provides convenient access to our Fitness Gym for members and visitors with mobility needs."                },
+                {
+                    title: "Support",
+                    text: "At Cill Barra Community Sports Centre, accessibility is a top priority because we believe everyone in our community should feel comfortable, supported, and welcome from the moment they arrive."
+                },
+                {
+                    title: "Facilities",
+                    text: "We also have spacious, fully accessible toilets equipped with a baby-changing station, making visits easier for individuals and families alike. If you have any specific access questions before visiting, our team is always happy to help."
+                }
+            ]
+        },
+        fitness: {
+            image: "Images/blue.png",
+            alt: "Fitness gym equipment at Cill Barra Community Sports Centre",
+            cards: [
+                {
+                    title: "Equipment",
+                    text: "Write fitness gym equipment information here."
+                },
+                {
+                    title: "Weights",
+                    text: "Write fitness gym weights information here."
+                },
+                {
+                    title: "Cardio",
+                    text: "Write fitness gym cardio information here."
+                }
+            ]
+        },
+        sports: {
+            image: "Images/orange.png",
+            alt: "Sports hall at Cill Barra Community Sports Centre",
+            cards: [
+                {
+                    title: "Equipment",
+                    text: "The sports hall comes equipped with a wide range of gear for sports, games, and group activities, including cones, tennis nets and rackets, low-height wide football goals, four basketball nets, soft balls, hula hoops that are great for kids, and a paddle board wall."
+                },
+                {
+                    title: "Size",
+                    text: "Size not confirmed"
+                },
+                {
+                    title: "Book the Hall",
+                    text: "If you would like more information regarding booking the hall, please contact us or visit the <a href=\"BookHall.html\" class=\"inline-link\">hall booking page</a>"
+                }
+            ]
+        },
+        studio: {
+            image: "Images/green.png",
+            alt: "Studio space at Cill Barra Community Sports Centre",
+            cards: [
+                {
+                    title: "Classes",
+                    text:"Our studio hosts yoga and wellness sessions in a calming, relaxing environment. Fitted with an 85-inch TV and a projector, everyone in the room has a clear view of demonstrations and guides throughout every session."
+                },
+                {
+                    title: "Space",
+                    text: "The studio offers plenty of open floor space to comfortably accommodate a variety of group activities, gentle movement classes, workshops, and community sessions."
+                },
+                {
+                    title: "Book Studio",
+                    text: 'If you would like to hire the studio for a class, workshop, or private session, please contact us or visit the <a href="BookStudio.html" class="inline-link">studio booking page</a>.'                }
+            ]
+        },
+        changing: {
+            image: "Images/blue.png",
+            alt: "Changing room facilities at Cill Barra Community Sports Centre",
+            cards: [
+                {
+                    title: "Lockers",
+                    text: "We have a number of lockers available for members and visitors, once you sign in at the front desk you may go into the changing rooms and use a locker to store your personal belongings."
+                },
+                {
+                    title: "Showers",
+                    text: "We have showers available for members and visitors, located in the changing room, there are 5 showers with hot water, please note you must bring your own towel and hair proucts."
+                },
+                {
+                    title: "What to Bring",
+                    text: "You must bring your own towel and hair proucts, we do not take responsibility if any of these items are lost awfuahwiawija."
+                }
+            ]
+        }
+    };
+
+    let facilityDisplayOrder = ["accessibility", "fitness", "sports", "studio", "changing"];
+    const middleFacilityPosition = 2;
+    const facilityTabsContainer = document.querySelector(".facility-tabs");
+    const facilityHeroImage = document.getElementById("facilityHeroImage");
+    const facilityCards = document.querySelectorAll(".facility-info-card");
+
+    function selectFacility(selectedFacility) {
+        const selectedData = facilityData[selectedFacility];
+        const selectedIndex = facilityDisplayOrder.indexOf(selectedFacility);
+
+        facilityHeroImage.src = selectedData.image;
+        facilityHeroImage.alt = selectedData.alt;
+
+        facilityCards.forEach(function (card, index) {
+            card.querySelector("h2").textContent = selectedData.cards[index].title;
+            card.querySelector(".facility-placeholder-text").innerHTML = selectedData.cards[index].text;
+        });
+
+        if (selectedIndex !== middleFacilityPosition) {
+            const middleFacility = facilityDisplayOrder[middleFacilityPosition];
+
+            facilityDisplayOrder[middleFacilityPosition] = selectedFacility;
+            facilityDisplayOrder[selectedIndex] = middleFacility;
+        }
+
+        renderFacilityTabs();
+    }
+
+    function renderFacilityTabs() {
+        facilityTabsContainer.innerHTML = "";
+
+        facilityDisplayOrder.forEach(function (facility, index) {
+            const button = document.createElement("button");
+
+            button.classList.add("facility-tab");
+            button.type = "button";
+            button.dataset.facility = facility;
+            button.textContent = getFacilityTitle(facility);
+
+            if (index === middleFacilityPosition) {
+                button.classList.add("facility-tab--active");
+            } else if (index === 1 || index === 3) {
+                button.classList.add("facility-tab--small");
+            } else {
+                button.classList.add("facility-tab--smallest");
+            }
+
+            button.addEventListener("click", function () {
+                selectFacility(facility);
+            });
+
+            facilityTabsContainer.appendChild(button);
+        });
+    }
+
+    function getFacilityTitle(facility) {
+        if (facility === "accessibility") {
+            return "Accessibility";
+        }
+
+        if (facility === "fitness") {
+            return "Fitness Gym";
+        }
+
+        if (facility === "sports") {
+            return "Sports Hall";
+        }
+
+        if (facility === "studio") {
+            return "Studio";
+        }
+
+        return "Changing Rooms";
+    }
+
+    selectFacility("sports");
+</script>
 
 <div id="Footer-container"></div>
+
 </body>

@@ -169,6 +169,15 @@
             color: #94A3B8;
             margin: 3px 0;
         }
+        .site-footer__support a {
+            color: #94A3B8;
+            text-decoration: none;
+        }
+        .site-footer__support a:hover,
+        .site-footer__support a:focus {
+            color: #D48C11;
+            text-decoration: underline;
+        }
         @media (max-width: 800px) {
             .site-footer {
                 padding: 18px 20px 12px;
@@ -232,7 +241,7 @@
                     '<a href="Jobs.html">Jobs</a>' +
                 "</nav>" +
                 '<p class="site-footer__project">A project of Waterford L.E.D.C. Limited. RCN 20052553</p>' +
-                '<p class="site-footer__support">This project is supported by the Department of Rural and Community Development and Pobal throughout the Community Services Programme</p>' +
+                '<p class="site-footer__support"><a href="https://www.gov.ie/en/department-of-rural-and-community-development-and-the-gaeltacht/" target="_blank" rel="noopener noreferrer">This project is supported by the Department of Rural and Community Development and Pobal throughout the Community Services Programme</a></p>' +
             "</footer>"
         );
     }

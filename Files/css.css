@@ -384,6 +384,254 @@ h1{
     }
 }
 
+/* Terms and Conditions page */
+.terms-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 45px 60px 70px;
+    color: #1F2937;
+}
+
+.terms-content section {
+    margin-bottom: 24px;
+}
+
+.terms-content h1 {
+    text-align: left;
+    margin: 0 0 18px;
+    font-size: 34px;
+    font-weight: 400;
+    color: #1F2340;
+}
+
+.terms-content ul {
+    margin: 0;
+    padding-left: 22px;
+}
+
+.terms-content li {
+    margin-bottom: 8px;
+    font-size: 16px;
+    line-height: 1.45;
+}
+
+@media (max-width: 800px) {
+    .terms-content {
+        padding: 35px 22px 55px;
+    }
+
+    .terms-content h1 {
+        font-size: 28px;
+    }
+
+    .terms-content li {
+        font-size: 15px;
+    }
+}
+
+/* Staff cards: name and role on one row, photo below */
+.staff-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 20px 40px;
+}
+
+.staff-card {
+    background-color: #E5E7EB;
+    padding: 20px;
+    border-radius: 4px;
+}
+
+.staff-card__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 20px;
+    margin-bottom: 15px;
+}
+
+.staff-card__header h2 {
+    margin: 0;
+    font-size: 20px;
+    color: #000000;
+}
+
+.staff-card__header p {
+    margin: 0;
+    font-size: 16px;
+    color: #1E293B;
+}
+
+.staff-card__photo {
+    width: 120px;
+    aspect-ratio: 4 / 5;
+    background-color: #CBD5E1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #475569;
+    font-size: 13px;
+    padding: 6px;
+    box-sizing: border-box;
+}
+
+@media (max-width: 800px) {
+    .staff-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Facilities page */
+.facilities-page {
+    background-color: #F8FAFC;
+    min-height: 600px;
+}
+
+/* Wide image banner at the top of Facilities */
+.facilities-hero {
+    width: 100%;
+    height: 190px;
+    overflow: hidden;
+    background-color: #CBD5E1;
+}
+
+.facilities-hero img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+/* Clickable facility title bar */
+.facility-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: center;
+    background-color: #D9D9D9;
+    min-height: 80px;
+    padding: 0 10px;
+}
+
+.facility-tab {
+    border: none;
+    background-color: transparent;
+    color: #000000;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 14px 8px;
+    text-align: center;
+    transition: font-size 0.25s ease, transform 0.25s ease;
+}
+
+.facility-tab:hover {
+    color: #008060;
+}
+
+.facility-tab:focus {
+    outline: 3px solid #ffcc00;
+    outline-offset: 3px;
+}
+
+.facility-tab--active {
+    font-size: 30px;
+    line-height: 0.95;
+    transform: scale(1.05);
+}
+
+.facility-tab--small {
+    font-size: 18px;
+}
+
+.facility-tab--smallest {
+    font-size: 14px;
+}
+
+/* Information cards below selected facility */
+.facility-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 80px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 65px 40px 90px;
+}
+
+.facility-info-card {
+    text-align: center;
+}
+
+.facility-info-card h2 {
+    margin: 0 0 10px;
+    font-size: 16px;
+    color: #000000;
+}
+
+.facility-placeholder-text {
+    margin: 0 auto;
+    max-width: 220px;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #1E293B;
+}
+
+.facility-note {
+    width: 160px;
+    min-height: 115px;
+    margin: 0 auto;
+    padding: 12px;
+    background-color: #DDE6EF;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+    display: grid;
+    gap: 8px;
+}
+
+.facility-note span {
+    display: block;
+    height: 5px;
+    background: linear-gradient(
+            to right,
+            #8FA3B8 0%,
+            #8FA3B8 62%,
+            transparent 62%,
+            transparent 75%,
+            #8FA3B8 75%,
+            #8FA3B8 100%
+    );
+}
+
+/* Facilities page on smaller screens */
+@media (max-width: 800px) {
+    .facilities-hero {
+        height: 150px;
+    }
+
+    .facility-tabs {
+        grid-template-columns: 1fr;
+        gap: 4px;
+        padding: 12px;
+    }
+
+    .facility-tab--active {
+        font-size: 26px;
+    }
+
+    .facility-tab--small,
+    .facility-tab--smallest {
+        font-size: 16px;
+    }
+
+    .facility-details {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding: 45px 20px 70px;
+    }
+}
+
 /* Centres the welcome heading above the slider */
 .hero-intro {
     text-align: center;
@@ -564,4 +812,3 @@ h1{
         right: 15px;
     }
 }
-
